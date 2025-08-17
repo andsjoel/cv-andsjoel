@@ -43,7 +43,6 @@ async function run() {
     const scopeFormatted = answers.scope ? `(${answers.scope})` : "";
     const message = `${answers.type}${scopeFormatted}: ${answers.description}`;
 
-    // Confirma a mensagem
     const { confirmCommit } = await inquirer.prompt([
       {
         type: "confirm",

@@ -1,0 +1,50 @@
+.theme-toggle {
+  width: 70px;
+  height: 70px;
+  border: 2px solid var(--border-color, #444);
+  border-radius: 50%;
+  position: relative;
+  cursor: pointer;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 1s cubic-bezier(0.68, -0.55, .1, 1.55);
+  transform-origin: center;
+}
+
+/* Ícones em órbita */
+.icon {
+  position: absolute;
+  font-size: 1.4rem;
+  transform: translate(-50%, -50%);
+}
+
+/* ☀️ fica no topo da órbita */
+.sun {
+  /* top: -20px; */
+  left: 50%;
+  color: #fbc02d;
+}
+
+/* 🌙 fica embaixo da órbita */
+.moon {
+  bottom: -20px;
+  left: 50%;
+  color: #90caf9;
+}
+
+/* Rotação da órbita */
+.theme-toggle.light .orbit {
+  transform: rotate(0deg);
+}
+.theme-toggle.dark .orbit {
+  transform: rotate(180deg);
+}
+
