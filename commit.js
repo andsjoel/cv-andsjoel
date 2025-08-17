@@ -1,5 +1,5 @@
 const inquirer = require("inquirer");
-const { execSync } = require("child_process");
+const { execSync, spawn } = require("child_process");
 
 const commitTypes = [
   { name: "feat     - Nova funcionalidade", value: "feat" },
@@ -70,7 +70,16 @@ async function run() {
     ]);
 
     if (push) {
-      execSync("git push", { stdio: "inherit" });
+      console.log("\nIniciando git push...\n");
+      const gitPush = spawn("git", ["push"], { stdio: "inherit" });
+
+      gitPush.on("close", (code) => {
+        if (code === 0) {
+          console.log("Push realizado com sucesso!");
+        } else {
+          console.error(`git push falhou com código ${code}`);
+        }
+      });
     }
 
   } catch (error) {
